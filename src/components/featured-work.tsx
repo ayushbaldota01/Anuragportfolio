@@ -32,6 +32,7 @@ export const projects = [
     title: "GQ x Varun Dhawan",
     category: "Brand Campaign",
     image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=80",
+    link: "https://drive.google.com/file/d/1z1n0d41xQSMz2pgeQg_5s2urH_6P7Hmp/view?usp=drivesdk",
     video: "/videos/gq-varun.mp4",
   },
   {
@@ -39,6 +40,7 @@ export const projects = [
     title: "Tira Beauty x Kareena Kapoor",
     category: "Beauty Campaign",
     image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=80",
+    link: "https://drive.google.com/file/d/1Ojk-7rXFZKRFvuawnLJQ9DZHRHiJpU5w/view?usp=drivesdk",
     video: "/videos/tira.mp4",
   },
   {
@@ -46,16 +48,16 @@ export const projects = [
     title: "Wedding Affairs x Urvashi",
     category: "Fashion & Wedding",
     image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
-    link: "https://drive.google.com/drive/folders/18NPrH39MMQrubnNR5NmJItZldHXYOr7O",
+    link: "https://www.instagram.com/reel/DU3Pif8CCek/?igsh=MTNuczE2aTZ1ZThhNQ==",
     video: "/wedding-affairs.mp4",
     imageClass: "object-[center_18%]",
   },
-
   {
     id: "zouk",
     title: "Zouk",
     category: "Brand Campaign",
     image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
+    link: "/videos/zouk.mp4",
     video: "/videos/zouk.mp4",
   },
   {
@@ -71,6 +73,7 @@ export const projects = [
     title: "Zero latency montage edit",
     category: "Gaming",
     image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80",
+    link: "/videos/gaming.mp4",
     video: "/videos/gaming.mp4",
   }
 ];
@@ -132,7 +135,7 @@ export const photographyProjects = [
 
 const CardMedia = ({ project, className }: { project: any, className: string }) => {
   const [src, setSrc] = useState(() => {
-    if (!project.link) return project.image;
+    if (!project.link || project.link.startsWith('/') || project.link.includes('drive.google.com')) return project.image;
     
     // Check if it's a YouTube link
     const ytMatch = project.link.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
@@ -224,7 +227,22 @@ const SmartVideo = ({ src, className }: { src: string; className: string }) => {
 };
 
 function ProjectItem({ project, index, total, scrollIndex }: any) {
+  const navigate = useNavigate();
   const isLeft = index % 2 === 0;
+
+  const isClickable = Boolean(project?.link || project?.externalLink || project?.seriesId || project?.video);
+
+  const handleClick = () => {
+    if (project?.externalLink) {
+      window.open(project.externalLink, '_blank');
+    } else if (project?.seriesId) {
+      navigate({ to: '/photography/$id', params: { id: project.seriesId } });
+    } else if (project?.link) {
+      window.open(project.link, '_blank');
+    } else if (project?.video) {
+      window.open(project.video, '_blank');
+    }
+  };
 
   const scale = useTransform(
     scrollIndex,
@@ -265,8 +283,8 @@ function ProjectItem({ project, index, total, scrollIndex }: any) {
 
   return (
     <motion.div
-      className={`absolute top-1/2 left-1/2 ${project.link ? 'cursor-pointer' : ''}`}
-      onClick={() => project.link && window.open(project.link, '_blank')}
+      className={`absolute top-1/2 left-1/2 ${isClickable ? 'cursor-pointer pointer-events-auto' : ''}`}
+      onClick={handleClick}
       style={{
         x,
         y,
@@ -435,6 +453,8 @@ export function FeaturedWork() {
                       navigate({ to: '/photography/$id', params: { id: p.seriesId } });
                     } else if (p.link) {
                       window.open(p.link, '_blank');
+                    } else if (p.video) {
+                      window.open(p.video, '_blank');
                     }
                   }}
                 >

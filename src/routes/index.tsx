@@ -45,8 +45,8 @@ function Index() {
               visible: {
                 opacity: 1,
                 transition: {
-                  staggerChildren: 0.25,
-                  delayChildren: 1.8,
+                  staggerChildren: 0.2,
+                  delayChildren: 0.2,
                 }
               }
             }}
@@ -55,7 +55,7 @@ function Index() {
             <motion.span 
               variants={{
                 hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
+                visible: { opacity: 1, y: 0, transition: { duration: 1.0, ease: [0.16, 1, 0.3, 1] } }
               }}
               className="whitespace-nowrap"
             >
@@ -64,7 +64,7 @@ function Index() {
             <motion.span 
               variants={{
                 hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
+                visible: { opacity: 1, y: 0, transition: { duration: 1.0, ease: [0.16, 1, 0.3, 1] } }
               }}
               className="whitespace-nowrap"
             >
@@ -83,7 +83,7 @@ function Index() {
             <motion.span 
               variants={{
                 hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
+                visible: { opacity: 1, y: 0, transition: { duration: 1.0, ease: [0.16, 1, 0.3, 1] } }
               }}
               className="whitespace-nowrap"
             >
@@ -101,7 +101,7 @@ function Index() {
           animate="visible"
           variants={{
             hidden: { opacity: 0, scale: 0.85, filter: "blur(10px)" },
-            visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { delay: 0.8, duration: 1.6, ease: [0.16, 1, 0.3, 1] } }
+            visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { delay: 0.3, duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
           }}
           className="relative lg:absolute right-0 top-0 z-[5] w-full lg:w-[58%] h-[45vh] sm:h-[55vh] md:h-[60vh] lg:h-full pointer-events-none flex items-center justify-center order-2 lg:order-none"
           style={{
@@ -124,7 +124,7 @@ function Index() {
           className="absolute bottom-6 sm:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 sm:gap-4 pointer-events-none z-20"
           variants={{
             hidden: { opacity: 0, y: 10 },
-            visible: { opacity: 0.7, y: 0, transition: { delay: 2.8, duration: 1.5, ease: "easeOut" } }
+            visible: { opacity: 0.7, y: 0, transition: { delay: 0.8, duration: 1.2, ease: "easeOut" } }
           }}
         >
           <span className="font-sans font-bold text-[0.68rem] tracking-[0.18em] text-white/80 uppercase">

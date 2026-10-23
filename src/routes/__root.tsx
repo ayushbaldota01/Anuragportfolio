@@ -80,26 +80,16 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  // Check if intro was already seen this session
-  const alreadySeen = typeof window !== 'undefined' && sessionStorage.getItem('intro_seen') === '1';
-  const [introDone, setIntroDone] = useState(alreadySeen);
-
   const ease = [0.25, 1, 0.5, 1] as const;
 
   return (
     <main className="page-root">
-      {!alreadySeen && (
-        <OpeningCurtain onComplete={() => {
-          sessionStorage.setItem('intro_seen', '1');
-          setIntroDone(true);
-        }} />
-      )}
       <CursorGlow />
 
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: introDone ? 1 : 0 }}
-        transition={{ duration: 2.2, delay: 0, ease: "easeOut" }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, delay: 0, ease: "easeOut" }}
       >
         <AuroraField />
       </motion.div>
@@ -109,18 +99,18 @@ function RootComponent() {
         className="top-blur-overlay"
         aria-hidden="true"
         initial={{ opacity: 0 }}
-        animate={{ opacity: introDone ? 1 : 0 }}
-        transition={{ duration: 1.5, delay: 1.2, ease: "easeOut" }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.0, delay: 0.1, ease: "easeOut" }}
       />
 
       <motion.div
         className="fixed top-0 left-0 w-full z-50 pointer-events-none [&>*]:pointer-events-auto flex items-start justify-center pt-6 px-4"
         initial={{ opacity: 0, y: -20 }}
         animate={{ 
-          opacity: introDone ? 1 : 0, 
-          y: introDone ? 0 : -20
+          opacity: 1, 
+          y: 0
         }}
-        transition={{ duration: 1.2, delay: 1.2, ease }}
+        transition={{ duration: 1.0, delay: 0.2, ease }}
       >
         <PortfolioNav />
       </motion.div>
@@ -129,22 +119,22 @@ function RootComponent() {
         className="fixed bottom-0 left-0 w-full z-50 pointer-events-none"
         initial={{ opacity: 0, y: 20 }}
         animate={{ 
-          opacity: introDone ? 1 : 0, 
-          y: introDone ? 0 : 20
+          opacity: 1, 
+          y: 0
         }}
-        transition={{ duration: 1.2, delay: 1.2, ease }}
+        transition={{ duration: 1.0, delay: 0.2, ease }}
       >
         <div className="bottom-blur-overlay" aria-hidden="true" />
       </motion.div>
 
       <motion.div
         initial="hidden"
-        animate={introDone ? "visible" : "hidden"}
+        animate="visible"
         variants={{
-          hidden: { opacity: 0, scale: 0.95, y: 40, filter: "blur(20px)" },
+          hidden: { opacity: 0, scale: 0.98, y: 20, filter: "blur(10px)" },
           visible: { 
             opacity: 1, scale: 1, y: 0, filter: "blur(0px)",
-            transition: { duration: 1.6, delay: 0, ease: [0.25, 1, 0.5, 1] } 
+            transition: { duration: 1.2, delay: 0.1, ease: [0.25, 1, 0.5, 1] } 
           }
         }}
         style={{
@@ -161,11 +151,11 @@ function RootComponent() {
         className="relative z-[60]"
         initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
         animate={{ 
-          opacity: introDone ? 1 : 0,
-          y: introDone ? 0 : 20,
-          filter: introDone ? "blur(0px)" : "blur(10px)"
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)"
         }}
-        transition={{ duration: 1.4, delay: 0, ease }}
+        transition={{ duration: 1.0, delay: 0.2, ease }}
       >
         <PortfolioFooter />
       </motion.div>

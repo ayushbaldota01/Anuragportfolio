@@ -325,7 +325,8 @@ function GalleryScene({
 				mesh.position.set(plane.x, plane.y, worldZ);
 
 				if (tex && tex.image) {
-					const aspect = tex.image.width / tex.image.height;
+					const img = tex.image as any;
+					const aspect = img.width && img.height ? img.width / img.height : 1;
 					if (aspect > 1) mesh.scale.set(SCALE_FACTOR * aspect, SCALE_FACTOR, 1);
 					else mesh.scale.set(SCALE_FACTOR, SCALE_FACTOR / aspect, 1);
 				}
