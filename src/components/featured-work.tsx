@@ -75,6 +75,14 @@ export const projects = [
     image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80",
     link: "/videos/gaming.mp4",
     video: "/videos/gaming.mp4",
+  },
+  {
+    id: "piscis-networks",
+    title: "Piscis Networks",
+    category: "Corporate Walkthrough",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+    link: "https://drive.google.com/file/d/19aT4H99P-MJszEaRRVO--QmISB-I9Pf2/view?usp=sharing",
+    video: "/videos/piscis-networks.mp4",
   }
 ];
 
@@ -428,7 +436,7 @@ export function FeaturedWork() {
             }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-16 w-full max-w-[1400px] px-4 sm:px-8"
           >
-            {activeProjects.slice(0, 9).map((project, idx) => (
+            {activeProjects.map((project, idx) => (
               <motion.div 
                 key={project.id}
                 variants={{ hidden: { opacity: 0, y: 60 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: "easeOut" } } }}
