@@ -83,6 +83,14 @@ export const projects = [
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
     link: "https://drive.google.com/file/d/19aT4H99P-MJszEaRRVO--QmISB-I9Pf2/view?usp=sharing",
     video: "/videos/piscis-networks.mp4",
+  },
+  {
+    id: "tanishq",
+    title: "Tanishq - Crafted to Captivate",
+    category: "Brand Campaign",
+    image: "/videos/tanishq.mp4",
+    link: "/videos/tanishq.mp4",
+    video: "/videos/tanishq.mp4",
   }
 ];
 
