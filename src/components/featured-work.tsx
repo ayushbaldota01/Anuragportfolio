@@ -89,7 +89,7 @@ export const projects = [
 export const photographyProjects = [
   {
     id: "sunny",
-    title: "Sunny",
+    title: "Sunny Leone",
     category: "Editorial",
     image: "/sunny-thumb.png",
     seriesId: "sunny",

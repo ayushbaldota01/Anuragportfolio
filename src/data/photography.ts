@@ -161,7 +161,7 @@ const spiritualIds = [
 export const photographySeries: PhotoSeries[] = [
   {
     id: "sunny",
-    title: "Sunny",
+    title: "Sunny Leone",
     category: "Editorial",
     coverImage: drivePreview(sunnyIds[0]),
     driveFolder: "https://drive.google.com/drive/folders/1CFFS0Feor8yT6W_47n3j7T4xYhxnNGs4",
